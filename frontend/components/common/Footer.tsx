@@ -193,12 +193,12 @@ export function Footer() {
           <p className="sm:text-right">
             Designed and developed by{" "}
             <a
-              href="https://jaikvik.com"
+              href="https://arkatechnovation.com"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-crimson transition hover:underline"
             >
-              Jaikvik Technology India Pvt Ltd
+              Arka Technovation Pvt Ltd
             </a>
           </p>
         </div>
