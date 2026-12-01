@@ -49,7 +49,7 @@ export function QualityPage() {
   return (
     <main>
       <MobilePageBanner
-        src="/banners/quality-banner.png"
+        src="/banners/quality-banner.webp"
         alt="Quality professional checking a sample in laboratory"
         eyebrow="Quality Assurance"
         title="Quality systems for dependable supply."
@@ -98,10 +98,10 @@ function QualityHero() {
   return (
     <section className="relative hidden h-[550px] overflow-hidden bg-ink px-5 pb-10 pt-24 text-white md:block">
       <Image
-        src="/banners/desktop/quality-banner.png"
+        src="/banners/desktop/quality-banner.webp"
         alt="Quality professional checking a sample in laboratory"
         fill
-        priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />
@@ -212,7 +212,7 @@ function QualityImagePanel() {
       viewport={{ once: true, margin: "-100px" }}
     >
       <Image
-        src="/quality/quality.png"
+        src="/quality/quality.webp"
         alt="Laboratory quality control review"
         width={900}
         height={900}

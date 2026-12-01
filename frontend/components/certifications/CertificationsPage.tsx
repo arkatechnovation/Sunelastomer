@@ -25,7 +25,7 @@ export function CertificationsPage() {
   return (
     <main>
       <MobilePageBanner
-        src="/banners/certification-banner.png"
+        src="/banners/certification-banner.webp"
         alt="Compliance documents and business paperwork"
         eyebrow="Certifications"
         title="Compliance information for confident decisions."
@@ -56,10 +56,10 @@ function CertificationsHero() {
   return (
     <section className="relative hidden h-[550px] overflow-hidden bg-ink px-5 pb-10 pt-24 text-white md:block">
       <Image
-        src="/banners/desktop/certification-banner.png"
+        src="/banners/desktop/certification-banner.webp"
         alt="Compliance documents and business paperwork"
         fill
-        priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />
@@ -112,7 +112,7 @@ function CertificationsIntro() {
           viewport={{ once: true, margin: "-100px" }}
         >
           <Image
-            src="/cerification/certification.png"
+            src="/cerification/certification.webp"
             alt="Laboratory documentation and quality review"
             width={980}
             height={520}

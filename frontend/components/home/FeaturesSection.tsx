@@ -84,7 +84,7 @@ export function FeaturesSection() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: "url('https://www.theonpharma.com/wp-content/uploads/2025/02/medicine.jpg')",
+          backgroundImage: "url('/bg-theme/medicine-img.webp')",
           willChange: "transform",
           transform: "translateZ(0)",
         }}

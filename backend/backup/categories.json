@@ -2,14 +2,14 @@
   {
     "title": "Antibiotics - Injectable",
     "category": "Antibiotics - Injectable",
-    "image": "/category-img/antibiotics-injectable.png",
+    "image": "/category-img/antibiotics-injectable.webp",
     "description": "ELSEFPIME, ELSEFOPERA, ELTAZOPIX and ELCLAVMIC injectable antibiotics.",
     "iconName": "Syringe"
   },
   {
     "title": "Antibiotics - Oral",
     "category": "Antibiotics - Oral",
-    "image": "/category-img/antibiotics-oral.png",
+    "image": "/category-img/antibiotics-oral.webp",
     "description": "SUNMOX-CV, SUNLOX-DS and SIPMOX oral antibiotic range.",
     "region": "Myanmar",
     "iconName": "BriefcaseMedical"
@@ -17,28 +17,28 @@
   {
     "title": "Neuropathic / CNS",
     "category": "Neuropathic / CNS",
-    "image": "/category-img/neuropathic-cns.png",
+    "image": "/category-img/neuropathic-cns.webp",
     "description": "Sunpreg pregabalin capsule range.",
     "iconName": "Tablets"
   },
   {
     "title": "Antidiabetic",
     "category": "Antidiabetic",
-    "image": "/category-img/antidiabetic.png",
+    "image": "/category-img/antidiabetic.webp",
     "description": "Sunglip sitagliptin film coated tablets.",
     "iconName": "PackageCheck"
   },
   {
     "title": "Dermatology",
     "category": "Dermatology",
-    "image": "/category-img/dermatology.png",
+    "image": "/category-img/dermatology.webp",
     "description": "Bactosun mupirocin ointment.",
     "iconName": "FlaskConical"
   },
   {
     "title": "Gastroenterology",
     "category": "Gastroenterology",
-    "image": "/category-img/gastroenterology.png",
+    "image": "/category-img/gastroenterology.webp",
     "description": "Sunpant pantoprazole enteric coated tablet.",
     "iconName": "PackageCheck"
   }

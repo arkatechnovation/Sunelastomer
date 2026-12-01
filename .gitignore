@@ -17,7 +17,8 @@ coverage/
 .next/
 out/
 uploads/
-banners/
+/banners/
+backend/banners/
 
 # production
 build/

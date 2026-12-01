@@ -48,7 +48,7 @@ export function ManufacturingPreviewSection() {
 
       {/* BG Theme */}
       <div className="theme-bg" aria-hidden="true">
-        <Image src="/bg-theme/bg1.png" alt="" fill loading="lazy" sizes="100vw" />
+        <Image src="/bg-theme/bg1.webp" alt="" fill loading="lazy" sizes="100vw" />
       </div>
 
       {/* Floating watermark with parallax */}
@@ -116,7 +116,7 @@ export function ManufacturingPreviewSection() {
           <div className="overflow-hidden rounded-sm aspect-[4/5] relative">
             <motion.div style={{ y: imageY }} className="absolute inset-0 scale-110">
               <Image
-                src="/homepage-img/manufacturing.png"
+                src="/homepage-img/manufacturing.webp"
                 alt="Manufacturing Facility"
                 fill
                 className="object-cover"

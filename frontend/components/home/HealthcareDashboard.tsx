@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { fetchApiJson } from "@/lib/api";
 import {
   Building2,
   LayoutGrid,
@@ -120,18 +121,12 @@ export default function SunElastomersDashboard() {
 
   useEffect(() => {
     async function loadStats() {
-      try {
-        const [prodsRes, catsRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/products`),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`),
-        ]);
-        if (prodsRes.ok && catsRes.ok) {
-          const prods = await prodsRes.json();
-          const cats = await catsRes.json();
-          setCounts({ products: prods.length, categories: cats.length });
-        }
-      } catch (err) {
-        console.error("Failed to load stats for dashboard:", err);
+      const [prods, cats] = await Promise.all([
+        fetchApiJson<any[]>("/api/products"),
+        fetchApiJson<any[]>("/api/categories"),
+      ]);
+      if (prods && cats) {
+        setCounts({ products: prods.length, categories: cats.length });
       }
     }
     loadStats();
@@ -160,27 +155,27 @@ export default function SunElastomersDashboard() {
     who: {
       title: "Who we are",
       text: "Sun Elastomers Private Limited operates from Industrial Area Sahibabad, Ghaziabad, Uttar Pradesh. GST registered as a regular private limited company, serving healthcare trade requirements through a focused pharmaceutical product portfolio built for disciplined B2B buyers.",
-      bgImage: "/homepage-img/whoweare.png",
+      bgImage: "/homepage-img/whoweare.webp",
     },
     quality: {
       title: "Quality-led supply",
       text: "Every product program is supported by disciplined documentation, batch awareness and a practical quality mindset — ensuring product confidence for every buyer and every order across injectables, tablets, capsules and more.",
-      bgImage: "/homepage-img/quality-led-supply.png",
+      bgImage: "/homepage-img/quality-led-supply.webp",
     },
     portfolio: {
       title: "Focused product portfolio",
       text: "The range covers injectables, tablets, capsules, suspensions, sachets and ointment formats across injectable antibiotics, oral antibiotics, neuropathic care, antidiabetic, dermatology and gastroenterology segments.",
-      bgImage: "/homepage-img/focused-product-portfolio.png",
+      bgImage: "/homepage-img/focused-product-portfolio.webp",
     },
     support: {
       title: "Reliable commercial support",
       text: "Our team supports product inquiries, pack discussions, dispatch coordination and long-term supply planning — building durable relationships with distributors, institutions and business partners across domestic and export markets.",
-      bgImage: "/homepage-img/reliable-commercial-support.png",
+      bgImage: "/homepage-img/reliable-commercial-support.webp",
     },
     vision: {
       title: "Vision & mission",
       text: "To become a trusted pharmaceutical supply partner known for dependable products, transparent communication and quality-focused growth — supporting healthcare businesses with organized product information and responsive B2B service.",
-      bgImage: "/homepage-img/vision-mission.png",
+      bgImage: "/homepage-img/vision-mission.webp",
     },
   };
 

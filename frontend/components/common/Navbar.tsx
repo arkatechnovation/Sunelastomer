@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
@@ -25,6 +24,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { navLinks, productCategories, productCategorySlug } from "@/data/constants";
 import { company } from "@/data/products";
+import { fetchApiJson } from "@/lib/api";
 
 const iconMap: Record<string, LucideIcon> = {
   Syringe,
@@ -44,12 +44,12 @@ export function BrandLogo({ scrolled = false }: { scrolled?: boolean }) {
         }`}
       aria-label="Sun Elastomers home"
     >
-      <Image
-        src="/sunelastomer.png"
+      <img
+        src="/sunelastomer.webp"
         alt="Sun Elastomers Pvt Ltd logo"
         width={220}
         height={108}
-        priority
+        decoding="async"
         className="h-full w-full object-contain drop-shadow-[0_8px_18px_rgba(26,26,26,0.16)]"
       />
     </Link>
@@ -64,7 +64,7 @@ export function Navbar() {
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isDesktop, setIsDesktop] = useState(false);
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>(productCategories);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const contactNameRef = useRef<HTMLInputElement>(null);
@@ -73,21 +73,11 @@ export function Navbar() {
   const emailHref = `mailto:${company.contactEmail}`;
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`)
-      .then((res) => {
-        if (res.ok) return res.json();
-      })
-      .then((data) => {
-        if (data && data.length > 0) {
-          setCategories(data);
-        } else {
-          setCategories(productCategories);
-        }
-      })
-      .catch((err) => {
-        console.error("Navbar failed to load categories:", err);
-        setCategories(productCategories);
-      });
+    fetchApiJson<any[]>("/api/categories").then((data) => {
+      if (data && data.length > 0) {
+        setCategories(data);
+      }
+    });
   }, []);
 
   useEffect(() => {
@@ -224,12 +214,12 @@ export function Navbar() {
             aria-label="Sun Elastomers home"
             onClick={() => setOpen(false)}
           >
-            <Image
-              src="/sunelastomer.png"
+            <img
+              src="/sunelastomer.webp"
               alt="Sun Elastomers Pvt Ltd logo"
               width={150}
               height={74}
-              priority
+              decoding="async"
               className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(26,26,26,0.14)]"
             />
           </Link>

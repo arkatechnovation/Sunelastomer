@@ -38,7 +38,7 @@ const privacyFacts = [
 ];
 
 export default function Page() {
-  const bannerImage = "/banners/banner.jpeg";
+  const bannerImage = "/banners/banner.webp";
 
   return (
     <main>

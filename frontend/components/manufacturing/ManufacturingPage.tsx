@@ -61,12 +61,12 @@ const capacityStats = [
 
 const externalImages = [
   {
-    src: "/manufacturing/quality-control.png",
+    src: "/manufacturing/quality-control.webp",
     alt: "Modern industrial production equipment",
     title: "Production discipline",
   },
   {
-    src: "/manufacturing/quality-review.png",
+    src: "/manufacturing/quality-review.webp",
     alt: "Laboratory team working with pharmaceutical samples",
     title: "Quality review",
   },
@@ -76,7 +76,7 @@ export function ManufacturingPage() {
   return (
     <main>
       <MobilePageBanner
-        src="/banners/manufacturingbanner.png"
+        src="/banners/manufacturingbanner.webp"
         alt="Pharmaceutical manufacturing line"
         eyebrow="Manufacturing"
         title="Controlled coordination for dependable supply."
@@ -103,10 +103,10 @@ function ManufacturingHero() {
   return (
     <section className="relative hidden h-[550px] overflow-hidden bg-ink px-5 pb-10 pt-24 text-white md:block">
       <Image
-        src="/banners/desktop/manufacturingbanner.png"
+        src="/banners/desktop/manufacturingbanner.webp"
         alt="Pharmaceutical manufacturing line"
         fill
-        priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />

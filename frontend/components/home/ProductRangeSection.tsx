@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   MapPin,
   Syringe,
@@ -14,8 +14,10 @@ import {
   Beaker,
   type LucideIcon,
 } from "lucide-react";
-import { SectionHeading, stagger, useStaticMobileMotion } from "@/components/common/AnimatedPrimitives";
+import { SectionHeading, useStaticMobileMotion } from "@/components/common/AnimatedPrimitives";
 import { productCategories, productCategorySlug } from "@/data/constants";
+import { resolveMediaSrc } from "@/lib/utils";
+import { fetchApiJson } from "@/lib/api";
 
 const iconMap: Record<string, LucideIcon> = {
   Syringe,
@@ -26,44 +28,19 @@ const iconMap: Record<string, LucideIcon> = {
   Beaker,
 };
 
-// Custom animation variant for sliding in
-const slideInVariant: Variants = {
-  hidden: { opacity: 0, y: 80 }, // Start 80px below and invisible
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 15,
-      duration: 0.6
-    }
-  }
-};
-
 export function ProductRangeSection() {
   const staticMotion = useStaticMobileMotion();
-  const Grid = staticMotion ? "div" : motion.div;
+  const CardWrapper = staticMotion ? "div" : motion.div;
   const Card = staticMotion ? "article" : motion.article;
 
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>(productCategories);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`)
-      .then((res) => {
-        if (res.ok) return res.json();
-      })
-      .then((data) => {
-        if (data && data.length > 0) {
-          setCategories(data);
-        } else {
-          setCategories(productCategories);
-        }
-      })
-      .catch((err) => {
-        console.error("Failed to load categories for homepage range:", err);
-        setCategories(productCategories);
-      });
+    fetchApiJson<any[]>("/api/categories").then((data) => {
+      if (data && data.length > 0) {
+        setCategories(data);
+      }
+    });
   }, []);
 
   return (
@@ -71,41 +48,46 @@ export function ProductRangeSection() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading title="Our Product Range" light centered />
 
-        <Grid
-          className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-          {...(!staticMotion
-            ? {
-              variants: stagger,
-              initial: "hidden",
-              whileInView: "show",
-              viewport: { once: true, margin: "0px 0px -80px 0px" },
-            }
-            : {})}
-        >
-          {categories.map(({ image, icon, title, description, category, region }) => {
-            const IconComponent = typeof icon === "string" ? iconMap[icon] || Syringe : icon;
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {categories.map(({ image, icon, iconName, title, description, category, region }, index) => {
+            const activeIcon = iconName || icon;
+            const IconComponent = typeof activeIcon === "string" ? iconMap[activeIcon] || Syringe : activeIcon;
             return (
-              <Card
+              <CardWrapper
                 key={title}
-                className="group relative flex flex-col overflow-hidden rounded-2xl shadow-xl border border-white/10 transition-shadow duration-300 hover:shadow-2xl hover:shadow-golden/20 bg-[url('/bg-theme/bg2.png')] bg-cover bg-center"
-                // Applied the slide variant here
+                className="flex"
                 {...(!staticMotion
                   ? {
-                    variants: slideInVariant,
-                    whileHover: { y: -6 },
+                    initial: { opacity: 0, y: 60 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: true, amount: 0.1 },
+                    transition: {
+                      type: "spring",
+                      stiffness: 100,
+                      damping: 16,
+                      delay: (index % 3) * 0.08,
+                    },
                   }
                   : {})}
               >
+                <Card
+                  className="group relative flex w-full flex-col overflow-hidden rounded-2xl shadow-xl border border-white/10 transition-shadow duration-300 hover:shadow-2xl hover:shadow-golden/20 bg-[url('/bg-theme/bg2.webp')] bg-cover bg-center"
+                  {...(!staticMotion
+                    ? {
+                      whileHover: { y: -6 },
+                    }
+                    : {})}
+                >
                 <Link href={`/categories/${productCategorySlug(category)}`} className="flex h-full flex-col">
                   {/* Product Image Container */}
                   {image && (
-                    <div className="relative h-56 w-full overflow-hidden">
+                    <div className="relative aspect-[3/2] w-full overflow-hidden">
                       <div className="absolute inset-0 z-10 transition-colors duration-500" />
                       <Image
-                        src={image}
+                        src={resolveMediaSrc(image)}
                         alt={`${title} category`}
                         fill
-                        className="object-fill transition-transform duration-700 group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                       {IconComponent && (
@@ -145,9 +127,10 @@ export function ProductRangeSection() {
                   </div>
                 </Link>
               </Card>
+              </CardWrapper>
             );
           })}
-        </Grid>
+        </div>
       </div>
     </section>
   );

@@ -486,7 +486,7 @@ export function AdminDashboard() {
       category: categoryForm.category,
       description: categoryForm.description,
       region: categoryForm.region || undefined,
-      image: categoryForm.image || "/category-img/antibiotics-oral.png",
+      image: categoryForm.image || "/category-img/antibiotics-oral.webp",
       iconName: categoryForm.iconName || "PackageCheck",
     };
 
@@ -582,7 +582,7 @@ export function AdminDashboard() {
       content: blogForm.content,
       author: blogForm.author,
       readTime: blogForm.readTime || "5 min read",
-      image: blogForm.image || "/banners/desktop/banner.jpeg",
+      image: blogForm.image || "/banners/desktop/banner.webp",
       category: blogForm.category || "General",
       featured: blogForm.featured,
       date: editingBlog ? editingBlog.date : new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),

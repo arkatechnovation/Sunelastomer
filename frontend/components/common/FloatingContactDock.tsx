@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Mail, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { company } from "@/data/products";
+import { fetchApiJson } from "@/lib/api";
 import { SocialBrandIcon } from "./SocialBrandIcon";
 
 const normalizePhone = (phone: string) => phone.replace(/[^\d+]/g, "");
@@ -27,17 +28,12 @@ export function FloatingContactDock() {
       floatingEmail: company.floatingEmail,
     });
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/company`)
-      .then((res) => {
-        if (res.ok) return res.json();
-      })
-      .then((data) => {
-        if (data) {
-          setComp(data);
-          localStorage.setItem("sun_company_info", JSON.stringify(data));
-        }
-      })
-      .catch((err) => console.error("FloatingContactDock failed to load company info:", err));
+    fetchApiJson<any>("/api/company").then((data) => {
+      if (data) {
+        setComp(data);
+        localStorage.setItem("sun_company_info", JSON.stringify(data));
+      }
+    });
   }, []);
 
   const realPhone = hasRealPhone(comp.contactPhone || "");

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   MapPin,
   Syringe,
@@ -14,42 +14,37 @@ import {
   Beaker,
   type LucideIcon
 } from "lucide-react";
-import { SectionHeading, stagger } from "@/components/common/AnimatedPrimitives";
-import { getBannerSrc } from "@/lib/utils";
+import { SectionHeading, useStaticMobileMotion } from "@/components/common/AnimatedPrimitives";
+import { getBannerSrc, resolveMediaSrc } from "@/lib/utils";
+import { fetchApiJson } from "@/lib/api";
 import { productCategories, productCategorySlug } from "@/data/constants";
 import { products, type Product } from "@/data/products";
 import ReactMarkdown from "react-markdown";
 
-const slideInVariant: Variants = {
-  hidden: { opacity: 0, y: 80 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 15,
-      duration: 0.6,
-    },
-  },
-};
-
 const categoryLandingBanner =
-  "/banners/desktop/banner.jpeg";
+  "/banners/desktop/banner.webp";
 
 export function ProductsPage() {
+  const desktopBanner = getBannerSrc(categoryLandingBanner, "desktop");
+  const mobileBanner = getBannerSrc(categoryLandingBanner, "mobile");
+
   return (
     <main>
+      <link rel="preload" as="image" href={mobileBanner} media="(max-width: 767px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={desktopBanner} media="(min-width: 768px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/bg-theme/bg2.webp" fetchPriority="high" />
       {/* Dynamic Responsive Banner Header */}
       <section className="relative h-[280px] md:h-[450px] w-full overflow-hidden bg-ink pt-16 md:pt-24 text-white">
-        {/* Desktop Image */}
-        <div className="hidden md:block absolute inset-0">
-          <Image src={getBannerSrc(categoryLandingBanner, "desktop")} alt="Assorted pharmaceutical medicines" fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
-        {/* Mobile Image */}
-        <div className="block md:hidden absolute inset-0">
-          <Image src={getBannerSrc(categoryLandingBanner, "mobile")} alt="Assorted pharmaceutical medicines" fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
+        <picture className="absolute inset-0 block h-full w-full">
+          <source media="(min-width: 768px)" srcSet={desktopBanner} />
+          <img
+            src={mobileBanner}
+            alt="Assorted pharmaceutical medicines"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-black/45 z-10" />
         <div className="absolute inset-0 flex items-center z-20">
           <div className="mx-auto w-full max-w-7xl px-8 lg:px-1 flex flex-col items-start">
@@ -79,62 +74,29 @@ export function ProductsPage() {
 }
 
 function CategoryLanding() {
-  const [localProducts, setLocalProducts] = useState<Product[]>([]);
-  const [localCategories, setLocalCategories] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const staticMotion = useStaticMobileMotion();
+  const CardWrapper = staticMotion ? "div" : motion.div;
+  const Card = staticMotion ? "article" : motion.article;
+  const [localProducts, setLocalProducts] = useState<Product[]>(products);
+  const [localCategories, setLocalCategories] = useState<any[]>(productCategories);
 
   useEffect(() => {
     async function loadData() {
-      try {
-        const [prodsRes, catsRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/products`),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`),
-        ]);
-        if (prodsRes.ok) setLocalProducts(await prodsRes.json());
-        if (catsRes.ok) {
-          const cats = await catsRes.json();
-          if (cats && cats.length > 0) {
-            setLocalCategories(cats);
-          } else {
-            setLocalCategories(productCategories);
-          }
-        } else {
-          setLocalCategories(productCategories);
-        }
-      } catch (err) {
-        console.error("Failed to load products/categories data:", err);
-        setLocalCategories(productCategories);
-      } finally {
-        setLoading(false);
-      }
+      const [prods, cats] = await Promise.all([
+        fetchApiJson<Product[]>("/api/products"),
+        fetchApiJson<any[]>("/api/categories"),
+      ]);
+      if (prods && prods.length > 0) setLocalProducts(prods);
+      if (cats && cats.length > 0) setLocalCategories(cats);
     }
     loadData();
   }, []);
 
-  if (loading) {
-    return (
-      <section className="section bg-cream text-ink">
-        <div className="mx-auto flex min-h-[40vh] items-center justify-center">
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-crimson/20 border-t-crimson" />
-            <p className="text-sm font-semibold text-muted">Loading categories…</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section className="section bg-cream text-ink">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <motion.div
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-50px" }}
-        >
-          {localCategories.map((cat) => {
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {localCategories.map((cat, index) => {
             const { title, image, description, category, region } = cat;
             const count = localProducts.filter((product) => {
               if (!product || !product.category || !category) return false;
@@ -158,21 +120,40 @@ function CategoryLanding() {
               : activeIcon || Beaker;
 
             return (
-              <motion.article
+              <CardWrapper
                 key={title}
-                variants={slideInVariant}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[url('/bg-theme/bg2.png')] bg-cover bg-center shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-golden/20"
-                whileHover={{ y: -6 }}
+                className="flex"
+                {...(!staticMotion
+                  ? {
+                      initial: false,
+                      whileInView: { opacity: 1, y: 0 },
+                      viewport: { once: true, amount: 0.1 },
+                      transition: {
+                        type: "spring",
+                        stiffness: 100,
+                        damping: 16,
+                        delay: (index % 3) * 0.08,
+                      },
+                    }
+                  : {})}
               >
+                <Card
+                  className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[url('/bg-theme/bg2.webp')] bg-cover bg-center shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-golden/20"
+                  {...(!staticMotion
+                    ? {
+                        whileHover: { y: -6 },
+                      }
+                    : {})}
+                >
                 <Link href={`/categories/${productCategorySlug(category)}`} className="flex h-full flex-col">
-                  <div className="relative h-56 w-full overflow-hidden">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden">
                     <div className="absolute inset-0 z-10 transition-colors duration-500" />
                     <Image
-                      src={image || "/category-img/antibiotics-oral.png"}
+                      src={resolveMediaSrc(image || "/category-img/antibiotics-oral.webp")}
                       alt={`${title} category`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-fill transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute bottom-4 right-4 z-20 rounded-full border border-white/10 bg-black/60 p-3 shadow-lg backdrop-blur-md transition-transform group-hover:scale-110">
                       <IconComponent className="text-golden" size={24} />
@@ -199,10 +180,11 @@ function CategoryLanding() {
                     </span>
                   </div>
                 </Link>
-              </motion.article>
+                </Card>
+              </CardWrapper>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

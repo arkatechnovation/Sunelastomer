@@ -7,7 +7,7 @@ export function PageBanner({ title, text }: { title: string; text: string }) {
   return (
     <section className="relative overflow-hidden bg-white px-5 pb-20 pt-36 text-ink">
       <div className="theme-bg" aria-hidden="true">
-        <Image src="/bg-theme/bg1.png" alt="" fill priority sizes="100vw" />
+        <Image src="/bg-theme/bg1.webp" alt="" fill priority sizes="100vw" />
       </div>
       <div className="absolute inset-0 bg-crimson/5" />
       <motion.div

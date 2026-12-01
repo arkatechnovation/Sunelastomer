@@ -54,7 +54,7 @@ export function AboutPage() {
   return (
     <main>
       <MobilePageBanner
-        src="/banners/about-banner.png"
+        src="/banners/about-banner.webp"
         alt="Quality laboratory professional reviewing pharmaceutical samples"
         eyebrow="About Sun Elastomers"
         title="About Sun Elastomers"
@@ -90,10 +90,10 @@ function AboutHero() {
   return (
     <section className="relative hidden h-[550px] overflow-hidden bg-ink px-5 pb-10 pt-24 text-white md:block">
       <Image
-        src="/banners/desktop/about-banner.png"
+        src="/banners/desktop/about-banner.webp"
         alt="Quality laboratory professional reviewing pharmaceutical samples"
         fill
-        priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover h-full object-center"
       />
@@ -170,7 +170,7 @@ function CompanyStory() {
         >
           <div className="overflow-hidden rounded-lg shadow-2xl shadow-black/15">
             <Image
-              src="/homepage-img/manufacturing.png"
+              src="/homepage-img/manufacturing.webp"
               alt="Pharmaceutical manufacturing line with packed medicines"
               width={900}
               height={900}
@@ -259,7 +259,7 @@ function ProductFocus() {
           </p>
           <div className="mt-8 overflow-hidden rounded-lg">
             <Image
-              src="/homepage-img/medicine.jpg"
+              src="/homepage-img/medicine.webp"
               alt="Medicine tablets moving through a pharmaceutical production line"
               width={900}
               height={540}
@@ -294,13 +294,13 @@ function VisionMission() {
     {
       icon: Target,
       title: "Vision",
-      image: "/about-us/vision.png",
+      image: "/about-us/vision.webp",
       text: "To become a trusted pharmaceutical supply partner known for dependable products, transparent communication and quality-focused growth.",
     },
     {
       icon: BadgeCheck,
       title: "Mission",
-      image: "/about-us/mission.png",
+      image: "/about-us/mission.webp",
       text: "To support healthcare businesses with organized product information, careful coordination, reliable packaging and responsive B2B service.",
     },
   ];
@@ -311,7 +311,7 @@ function VisionMission() {
         {cards.map(({ icon: Icon, title, image, text }) => (
           <motion.article
             key={title}
-            className="overflow-hidden rounded-2xl border border-white/10 bg-[url('/bg-theme/bg2.png')] bg-cover bg-center shadow-xl shadow-black/20"
+            className="overflow-hidden rounded-2xl border border-white/10 bg-[url('/bg-theme/bg2.webp')] bg-cover bg-center shadow-xl shadow-black/20"
             whileInView={{ opacity: 1, y: 0 }}
             initial={{ opacity: 0, y: 28 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -397,7 +397,7 @@ function WorkingCulture() {
 
         <div className="relative top-24 overflow-hidden rounded-lg shadow-2xl shadow-black/15">
           <Image
-            src="/about-us/how-we-work.png"
+            src="/about-us/how-we-work.webp"
             alt="Quality control professional inspecting a pharmaceutical sample"
             width={900}
             height={510}

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getBannerSrc } from "@/lib/utils";
+import { getBannerSrc, resolveMediaSrc } from "@/lib/utils";
+import { fetchApiJson } from "@/lib/api";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -27,11 +28,11 @@ import { products, type Product } from "@/data/products";
 import ReactMarkdown from "react-markdown";
 
 const categoryBanners = [
-  "/banners/banner.jpeg",
-  "/banners/b2.jpeg",
-  "/banners/b3.jpeg",
-  "/banners/banner1.png",
-  "/banners/contact-us2.png",
+  "/banners/banner.webp",
+  "/banners/b2.webp",
+  "/banners/b3.webp",
+  "/banners/banner1.webp",
+  "/banners/contact-us2.webp",
 ];
 
 const bannerForSlug = (slug: string) => {
@@ -45,34 +46,17 @@ type ProductCategoryPageProps = {
 
 export function ProductCategoryPage({ categorySlug }: ProductCategoryPageProps) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [localProducts, setLocalProducts] = useState<Product[]>([]);
-  const [localCategories, setLocalCategories] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [localProducts, setLocalProducts] = useState<Product[]>(products);
+  const [localCategories, setLocalCategories] = useState<any[]>(productCategories);
 
   useEffect(() => {
     async function loadData() {
-      try {
-        const [prodsRes, catsRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/products`),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`),
-        ]);
-        if (prodsRes.ok) setLocalProducts(await prodsRes.json());
-        if (catsRes.ok) {
-          const cats = await catsRes.json();
-          if (cats && cats.length > 0) {
-            setLocalCategories(cats);
-          } else {
-            setLocalCategories(productCategories);
-          }
-        } else {
-          setLocalCategories(productCategories);
-        }
-      } catch (err) {
-        console.error("Failed to fetch products/categories for page:", err);
-        setLocalCategories(productCategories);
-      } finally {
-        setLoading(false);
-      }
+      const [prods, cats] = await Promise.all([
+        fetchApiJson<Product[]>("/api/products"),
+        fetchApiJson<any[]>("/api/categories"),
+      ]);
+      if (prods && prods.length > 0) setLocalProducts(prods);
+      if (cats && cats.length > 0) setLocalCategories(cats);
     }
     loadData();
   }, []);
@@ -81,17 +65,6 @@ export function ProductCategoryPage({ categorySlug }: ProductCategoryPageProps) 
     const itemCat = item.category || "";
     return itemCat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") === categorySlug;
   });
-
-  if (loading) {
-    return (
-      <main className="flex min-h-[60vh] items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-crimson/20 border-t-crimson" />
-          <p className="text-sm font-semibold text-muted">Loading category…</p>
-        </div>
-      </main>
-    );
-  }
 
   if (!category) return null;
 
@@ -118,17 +91,24 @@ export function ProductCategoryPage({ categorySlug }: ProductCategoryPageProps) 
   const forms = Array.from(new Set(categoryProducts.map((product) => product.form)));
   const bannerImage = bannerForSlug(categorySlug);
 
+  const desktopBanner = getBannerSrc(bannerImage, "desktop");
+  const mobileBanner = getBannerSrc(bannerImage, "mobile");
+
   return (
     <main>
+      <link rel="preload" as="image" href={mobileBanner} media="(max-width: 767px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={desktopBanner} media="(min-width: 768px)" fetchPriority="high" />
       <section className="relative h-[280px] md:h-[450px] w-full overflow-hidden bg-ink pt-16 md:pt-24 text-white">
-        {/* Desktop Image */}
-        <div className="hidden md:block absolute inset-0">
-          <Image src={getBannerSrc(bannerImage, "desktop")} alt={category.title} fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
-        {/* Mobile Image */}
-        <div className="block md:hidden absolute inset-0">
-          <Image src={getBannerSrc(bannerImage, "mobile")} alt={category.title} fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
+        <picture className="absolute inset-0 block h-full w-full">
+          <source media="(min-width: 768px)" srcSet={desktopBanner} />
+          <img
+            src={mobileBanner}
+            alt={category.title}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-black/45 z-10" />
         <div className="absolute inset-0 flex items-center z-20">
           <div className="mx-auto w-full max-w-7xl px-8 lg:px-1 flex flex-col items-start">
@@ -217,12 +197,12 @@ function CategoryStat({ icon: Icon, label, value }: { icon: LucideIcon; label: s
 }
 
 function CategoryProductCard({ product, image, region, onInquiry }: { product: Product; image: string; region?: string; onInquiry: (product: Product) => void }) {
-  const cardImage = product.image || image;
+  const cardImage = resolveMediaSrc(product.image || image);
   return (
     <article className="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm flex flex-col">
       {/* Image — top */}
-      <Link href={`/products/${product.slug}`} className="relative block h-52 w-full overflow-hidden bg-white">
-        <Image src={cardImage} alt={product.brand} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-fill transition duration-500 hover:scale-105" />
+      <Link href={`/products/${product.slug}`} className="relative block aspect-[3/2] w-full overflow-hidden bg-white">
+        <Image src={cardImage} alt={product.brand} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition duration-500 hover:scale-105" />
         {/* Myanmar region badge */}
         {region && (
           <span className="absolute top-2 right-2 z-10 flex items-center gap-1 rounded-full bg-white/40 border border-crimson/60 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-crimson backdrop-blur-md shadow-sm">

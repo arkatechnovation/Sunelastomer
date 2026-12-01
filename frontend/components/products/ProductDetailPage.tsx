@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { getBannerSrc } from "@/lib/utils";
+import { getBannerSrc, resolveMediaSrc } from "@/lib/utils";
+import { fetchApiJson } from "@/lib/api";
 import { ArrowLeft, Send } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { ScrollSlide } from "@/components/common/AnimatedPrimitives";
@@ -13,11 +14,11 @@ import { formBadgeClass, type Product } from "@/data/products";
 import { productCategories } from "@/data/constants";
 
 const productBanners = [
-  "/banners/banner.jpeg",
-  "/banners/b2.jpeg",
-  "/banners/b3.jpeg",
-  "/banners/banner1.png",
-  "/banners/contact-us2.png",
+  "/banners/banner.webp",
+  "/banners/b2.webp",
+  "/banners/b3.webp",
+  "/banners/banner1.webp",
+  "/banners/contact-us2.webp",
 ];
 
 const bannerForSlug = (slug: string) => {
@@ -26,32 +27,22 @@ const bannerForSlug = (slug: string) => {
 };
 
 export function ProductDetailPage({ product: initialProduct, slug }: { product?: Product; slug?: string }) {
-  const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [product, setProduct] = useState<Product | undefined>(initialProduct);
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [categories, setCategories] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState<any[]>(productCategories);
+  const [loading, setLoading] = useState(!initialProduct);
 
   useEffect(() => {
     if (slug) {
-      setLoading(true);
-      fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/products/${slug}`)
-        .then((res) => {
-          if (res.ok) return res.json();
+      Promise.all([
+        fetchApiJson<Product>(`/api/products/${slug}`),
+        fetchApiJson<any[]>("/api/categories"),
+      ])
+        .then(([prodData, catsData]) => {
+          if (prodData) setProduct(prodData);
+          if (catsData && catsData.length > 0) setCategories(catsData);
         })
-        .then((data) => {
-          if (data) setProduct(data);
-        })
-        .catch((err) => console.error("Failed to fetch product:", err))
         .finally(() => setLoading(false));
-
-      fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`)
-        .then((res) => {
-          if (res.ok) return res.json();
-        })
-        .then((data) => {
-          if (data) setCategories(data);
-        })
-        .catch((err) => console.error("Failed to fetch categories:", err));
     }
   }, [slug]);
 
@@ -79,20 +70,26 @@ export function ProductDetailPage({ product: initialProduct, slug }: { product?:
   const categoryImage = bannerForSlug(product.slug);
   const categoryObj = categories.find((c) => c.category === product.category);
   const region = categoryObj?.region;
-  const productImage = product.image || categoryObj?.image || "/category-img/antibiotics-oral.png";
+  const productImage = resolveMediaSrc(product.image || categoryObj?.image || "/category-img/antibiotics-oral.webp");
+  const desktopBanner = getBannerSrc(categoryImage, "desktop");
+  const mobileBanner = getBannerSrc(categoryImage, "mobile");
 
   return (
     <main>
+      <link rel="preload" as="image" href={mobileBanner} media="(max-width: 767px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={desktopBanner} media="(min-width: 768px)" fetchPriority="high" />
       {/* Dynamic Responsive Banner Header */}
       <section className="relative h-[280px] md:h-[450px] w-full overflow-hidden bg-ink pt-16 md:pt-24 text-white">
-        {/* Desktop Image */}
-        <div className="hidden md:block absolute inset-0">
-          <Image src={getBannerSrc(categoryImage, "desktop")} alt={product.brand} fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
-        {/* Mobile Image */}
-        <div className="block md:hidden absolute inset-0">
-          <Image src={getBannerSrc(categoryImage, "mobile")} alt={product.brand} fill priority sizes="100vw" className="object-cover object-center" />
-        </div>
+        <picture className="absolute inset-0 block h-full w-full">
+          <source media="(min-width: 768px)" srcSet={desktopBanner} />
+          <img
+            src={mobileBanner}
+            alt={product.brand}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-black/45 z-10" />
         <div className="absolute inset-0 flex items-center z-20">
           <div className="mx-auto w-full max-w-7xl px-8 lg:px-1 flex flex-col items-start">

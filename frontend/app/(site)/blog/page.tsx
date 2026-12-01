@@ -15,7 +15,7 @@ const blogPosts = [
     date: "June 24, 2026",
     author: "Sun Quality Team",
     readTime: "5 min read",
-    image: "/banners/desktop/quality-banner.png",
+    image: "/banners/desktop/quality-banner.webp",
     category: "Compliance",
     featured: true,
   },
@@ -26,7 +26,7 @@ const blogPosts = [
     date: "May 18, 2026",
     author: "Supply Chain Dept",
     readTime: "4 min read",
-    image: "/banners/desktop/manufacturingbanner.png",
+    image: "/banners/desktop/manufacturingbanner.webp",
     category: "Logistics",
     featured: false,
   },
@@ -37,7 +37,7 @@ const blogPosts = [
     date: "April 12, 2026",
     author: "Technical R&D",
     readTime: "6 min read",
-    image: "/banners/desktop/certification-banner.png",
+    image: "/banners/desktop/certification-banner.webp",
     category: "Technical",
     featured: false,
   },
@@ -48,7 +48,7 @@ const blogPosts = [
     date: "March 29, 2026",
     author: "Logistics Team",
     readTime: "5 min read",
-    image: "/banners/desktop/b2.jpeg",
+    image: "/banners/desktop/b2.webp",
     category: "Logistics",
     featured: false,
   },
@@ -59,7 +59,7 @@ const blogPosts = [
     date: "Feb 10, 2026",
     author: "Compliance Lead",
     readTime: "7 min read",
-    image: "/banners/desktop/b3.jpeg",
+    image: "/banners/desktop/b3.webp",
     category: "Compliance",
     featured: false,
   },
@@ -70,7 +70,7 @@ const blogPosts = [
     date: "Jan 15, 2026",
     author: "Technical R&D",
     readTime: "5 min read",
-    image: "/banners/desktop/banner.jpeg",
+    image: "/banners/desktop/banner.webp",
     category: "Technical",
     featured: false,
   },
@@ -81,7 +81,7 @@ const blogPosts = [
     date: "May 10, 2026",
     author: "Regulatory Affairs",
     readTime: "8 min read",
-    image: "/banners/desktop/banner.jpeg",
+    image: "/banners/desktop/banner.webp",
     category: "Oral Strips",
     featured: false,
   },
@@ -124,11 +124,11 @@ export default function BlogListingPage() {
       <section className="relative h-[280px] md:h-[450px] w-full overflow-hidden bg-ink pt-16 md:pt-24 text-white">
         {/* Desktop Image */}
         <div className="hidden md:block absolute inset-0">
-          <Image src="/banners/desktop/banner.jpeg" alt="Sun Elastomer Blog Banner" fill priority className="object-cover object-center opacity-30" />
+          <Image src="/banners/desktop/banner.webp" alt="Sun Elastomer Blog Banner" fill priority className="object-cover object-center opacity-30" />
         </div>
         {/* Mobile Image */}
         <div className="block md:hidden absolute inset-0">
-          <Image src="/banners/mobile/banner.jpeg" alt="Sun Elastomer Blog Banner" fill priority className="object-cover object-center opacity-30" />
+          <Image src="/banners/mobile/banner.webp" alt="Sun Elastomer Blog Banner" fill priority className="object-cover object-center opacity-30" />
         </div>
         <div className="absolute inset-0 bg-black/45 z-10" />
         <div className="absolute inset-0 flex items-center z-20">

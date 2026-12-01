@@ -21,7 +21,7 @@ const slides = [
   {
     id: 1,
     type: "image", 
-    src: "/banners/b2.jpeg", 
+    src: "/banners/b2.webp", 
     words: ["Quality", "Focused", "Healthcare", "Portfolio"],
     desc: "Explore antibiotics, CNS, antidiabetic, dermatology and gastroenterology products with clear composition, strength and pack information.",
     duration: 5000, // Image ke liye 5 seconds
@@ -29,7 +29,7 @@ const slides = [
   {
     id: 2,
     type: "image",
-    src: "/banners/banner1.png",
+    src: "/banners/banner1.webp",
     words: ["Clear", "Documentation", "For", "Procurement"],
     desc: "Our team helps distributors, institutions and B2B buyers review product details, commercial requirements and supporting documentation.",
     duration: 5000, // Image ke liye 5 seconds
@@ -37,7 +37,7 @@ const slides = [
   {
     id: 3,
     type: "image", 
-    src: "/banners/b3.jpeg", 
+    src: "/banners/b3.webp", 
     words: ["Reliable", "Supply", "Responsive", "Support"],
     desc: "Share your product interest, quantity, destination and timeline so our team can coordinate the right next steps quickly.",
     duration: 5000, 
@@ -45,7 +45,7 @@ const slides = [
    {
     id: 4,
     type: "image", 
-    src: "/banners/banner.jpeg", 
+    src: "/banners/banner.webp", 
     words: ["Organized", "Categories", "Easy", "Inquiry"],
     desc: "Browse category-wise product pages and send product-specific inquiries directly from the catalog.",
     duration: 5000, 
@@ -135,7 +135,7 @@ export function HeroSection() {
       
       {/* Background Media Slider (Neutral Black & Full Opacity to remove unwanted tints) */}
       <div className="absolute inset-0 z-0 bg-black" aria-hidden="true">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={currentSlide.id}
             initial={{ opacity: 0, scale: 1.05 }}
@@ -145,14 +145,27 @@ export function HeroSection() {
             className="absolute inset-0"
           >
             {currentSlide.type === "video" ? (
-              <video
-                src={currentSlide.src}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="h-full w-full object-cover object-center opacity-100" 
-              />
+              <>
+                <Image
+                  src="/video/home-poster.webp"
+                  alt=""
+                  fill
+                  preload
+                  fetchPriority="high"
+                  sizes="100vw"
+                  className="object-cover object-center opacity-100"
+                />
+                <video
+                  src={currentSlide.src}
+                  poster="/video/home-poster.webp"
+                  preload="metadata"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="relative h-full w-full object-cover object-center opacity-100"
+                />
+              </>
             ) : (
               <>
                 {/* Desktop View Slide Image */}
@@ -190,7 +203,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-8xl text-left">
         
         {/* Animated Text Slider */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentSlide.id} 
             initial="hidden"
@@ -246,16 +259,21 @@ export function HeroSection() {
         </motion.div>
 
         {/* Slider Navigation Dots */}
-        <div className="absolute -bottom-16 left-0 flex gap-3">
+        <div className="absolute -bottom-16 left-0 flex gap-1">
           {slides.map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => setCurrentSlideIndex(index)}
-              className={`h-1.5 rounded-full transition-all duration-500 ease-out ${
-                currentSlideIndex === index ? "w-10 bg-white" : "w-4 bg-white/30 hover:bg-white/60"
-              }`}
+              className="inline-flex h-6 min-w-6 items-center justify-center"
               aria-label={`Go to slide ${index + 1}`}
-            />
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-500 ease-out ${
+                  currentSlideIndex === index ? "w-10 bg-white" : "w-4 bg-white/30 hover:bg-white/60"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

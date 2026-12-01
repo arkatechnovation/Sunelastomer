@@ -70,7 +70,7 @@ export function FAQSection() {
   return (
     <section
       className="w-full bg-cover h-[600px] bg-center bg-no-repeat py-12 px-6 md:px-12 lg:px-24 flex items-center"
-      style={{ backgroundImage: "url('/bg-theme/faq-bg.png')" }}
+      style={{ backgroundImage: "url('/bg-theme/faq-bg.webp')" }}
     >
       <div className="max-w-7xl w-full mx-auto flex justify-start">
         <div className="flex flex-col max-w-xl w-full bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-sm">

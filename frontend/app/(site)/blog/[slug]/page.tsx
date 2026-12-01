@@ -19,7 +19,7 @@ Ensuring consistent compliance supports dependable supply chains and fosters tru
     date: "June 24, 2026",
     author: "Sun Quality Team",
     readTime: "5 min read",
-    image: "/banners/desktop/quality-banner.png",
+    image: "/banners/desktop/quality-banner.webp",
     category: "Compliance",
   },
   {
@@ -36,7 +36,7 @@ By keeping layouts organized and prioritizing clean B2B dispatch workflows, dist
     date: "May 18, 2026",
     author: "Supply Chain Dept",
     readTime: "4 min read",
-    image: "/banners/desktop/manufacturingbanner.png",
+    image: "/banners/desktop/manufacturingbanner.webp",
     category: "Logistics",
   },
   {
@@ -50,7 +50,7 @@ Understanding these biochemical stabilizers and technical specs assists B2B proc
     date: "April 12, 2026",
     author: "Technical R&D",
     readTime: "6 min read",
-    image: "/banners/desktop/certification-banner.png",
+    image: "/banners/desktop/certification-banner.webp",
     category: "Technical",
   },
   {
@@ -61,7 +61,7 @@ Understanding these biochemical stabilizers and technical specs assists B2B proc
     date: "May 10, 2026",
     author: "Regulatory Affairs",
     readTime: "8 min read",
-    image: "/banners/desktop/banner.jpeg",
+    image: "/banners/desktop/banner.webp",
     category: "Oral Strips",
   },
   {
@@ -80,7 +80,7 @@ Antibiotic injection formulations can undergo hydrolysis or degradation if expos
     date: "March 29, 2026",
     author: "Logistics Team",
     readTime: "5 min read",
-    image: "/banners/desktop/b2.jpeg",
+    image: "/banners/desktop/b2.webp",
     category: "Logistics",
   },
   {
@@ -96,7 +96,7 @@ Antibiotic injection formulations can undergo hydrolysis or degradation if expos
     date: "Feb 10, 2026",
     author: "Compliance Lead",
     readTime: "7 min read",
-    image: "/banners/desktop/b3.jpeg",
+    image: "/banners/desktop/b3.webp",
     category: "Compliance",
   },
   {
@@ -112,7 +112,7 @@ Antibiotic injection formulations can undergo hydrolysis or degradation if expos
     date: "Jan 15, 2026",
     author: "Technical R&D",
     readTime: "5 min read",
-    image: "/banners/desktop/banner.jpeg",
+    image: "/banners/desktop/banner.webp",
     category: "Technical",
   },
 ];

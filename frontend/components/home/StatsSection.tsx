@@ -8,7 +8,7 @@ export function StatsSection() {
     <section
   className="px-5 py-10 text-ink bg-cover bg-center"
   style={{
-    backgroundImage: "url('/bg-theme/bg1.png')",
+    backgroundImage: "url('/bg-theme/bg1.webp')",
     willChange: "transform",
     transform: "translateZ(0)",
   }}

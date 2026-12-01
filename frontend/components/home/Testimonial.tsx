@@ -67,11 +67,11 @@ const TestimonialSection: React.FC = () => {
       {/* Left - Image */}
       <div className="relative h-[300px] md:h-full w-full">
         <Image
-          src="/homepage-img/testi1.png"
+          src="/homepage-img/testi1.webp"
           alt="Sun Elastomer facility"
           fill
+          sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
-          priority
         />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-2/5 bg-gradient-to-r from-transparent via-white/15 to-white md:block" />
       </div>
@@ -146,14 +146,20 @@ const TestimonialSection: React.FC = () => {
           {/* Nav Row */}
           <div className="flex items-center justify-between border-t border-neutral-100 pt-6">
             {/* Dots */}
-            <div className="flex gap-2 items-center">
+            <div className="flex gap-1 items-center">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => setCurrent(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? 'w-6 bg-crimson' : 'w-1.5 bg-neutral-200'
-                    }`}
-                />
+                  aria-label={`Show testimonial ${i + 1}`}
+                  className="inline-flex h-6 min-w-6 items-center justify-center"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${i === current ? 'w-6 bg-crimson' : 'w-1.5 bg-neutral-200'
+                      }`}
+                  />
+                </button>
               ))}
             </div>
 
@@ -163,11 +169,11 @@ const TestimonialSection: React.FC = () => {
                 <span className="text-crimson font-bold">{current + 1}</span> / {testimonials.length}
               </span>
               <div className="flex gap-2">
-                <button onClick={prev}
+                <button type="button" onClick={prev} aria-label="Previous testimonial"
                   className="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-muted hover:bg-crimson hover:text-white hover:border-crimson transition-all duration-200">
                   ←
                 </button>
-                <button onClick={next}
+                <button type="button" onClick={next} aria-label="Next testimonial"
                   className="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-muted hover:bg-crimson hover:text-white hover:border-crimson transition-all duration-200">
                   →
                 </button>

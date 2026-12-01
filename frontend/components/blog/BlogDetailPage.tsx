@@ -42,7 +42,7 @@ const defaultAllBlogPosts = [
     date: "June 24, 2026",
     author: "Sun Quality Team",
     readTime: "5 min read",
-    image: "/banners/desktop/quality-banner.png",
+    image: "/banners/desktop/quality-banner.webp",
     category: "Compliance",
   },
   {
@@ -51,7 +51,7 @@ const defaultAllBlogPosts = [
     date: "May 10, 2026",
     author: "Regulatory Affairs",
     readTime: "8 min read",
-    image: "/banners/desktop/banner.jpeg",
+    image: "/banners/desktop/banner.webp",
     category: "Oral Strips",
   },
   {
@@ -60,7 +60,7 @@ const defaultAllBlogPosts = [
     date: "May 18, 2026",
     author: "Supply Chain Dept",
     readTime: "4 min read",
-    image: "/banners/desktop/manufacturingbanner.png",
+    image: "/banners/desktop/manufacturingbanner.webp",
     category: "Logistics",
   },
   {
@@ -69,7 +69,7 @@ const defaultAllBlogPosts = [
     date: "April 12, 2026",
     author: "Technical R&D",
     readTime: "6 min read",
-    image: "/banners/desktop/certification-banner.png",
+    image: "/banners/desktop/certification-banner.webp",
     category: "Technical",
   },
 ];

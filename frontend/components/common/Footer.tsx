@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { contactDetails, navLinks, productCategories, productCategorySlug } from "@/data/constants";
 import { company } from "@/data/products";
+import { fetchApiJson } from "@/lib/api";
 import { SocialBrandIcon } from "./SocialBrandIcon";
 
 const footerHighlights = [
@@ -16,7 +17,7 @@ const footerHighlights = [
 ];
 
 export function Footer() {
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>(productCategories);
   const [comp, setComp] = useState<any>({
     name: "",
     contactPhone: "",
@@ -38,33 +39,18 @@ export function Footer() {
       whatsappUrl: company.whatsappUrl,
     });
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/categories`)
-      .then((res) => {
-        if (res.ok) return res.json();
-      })
-      .then((data) => {
-        if (data && data.length > 0) {
-          setCategories(data);
-        } else {
-          setCategories(productCategories);
-        }
-      })
-      .catch((err) => {
-        console.error("Footer failed to load categories:", err);
-        setCategories(productCategories);
-      });
+    fetchApiJson<any[]>("/api/categories").then((data) => {
+      if (data && data.length > 0) {
+        setCategories(data);
+      }
+    });
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"}/api/company`)
-      .then((res) => {
-        if (res.ok) return res.json();
-      })
-      .then((data) => {
-        if (data) {
-          setComp(data);
-          localStorage.setItem("sun_company_info", JSON.stringify(data));
-        }
-      })
-      .catch((err) => console.error("Footer failed to load company info:", err));
+    fetchApiJson<any>("/api/company").then((data) => {
+      if (data) {
+        setComp(data);
+        localStorage.setItem("sun_company_info", JSON.stringify(data));
+      }
+    });
   }, []);
 
   const whatsappPhone = (comp.contactPhone || "").replace(/\D/g, "");
@@ -78,7 +64,7 @@ export function Footer() {
     <footer
       className="relative text-white"
       style={{
-        backgroundImage: "url('/bg-theme/leather-texture.png')",
+        backgroundImage: "url('/bg-theme/leather-texture.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -97,12 +83,11 @@ export function Footer() {
         <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1">
           <Link href="/" className="inline-block">
             <Image
-              src="/sunelastomer.png"
+              src="/sunelastomer.webp"
               alt={`${comp?.name || "Company"} Logo`}
               width={160}
               height={60}
               className="h-20 w-auto object-contain"
-              priority
             />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-7 text-white/70">

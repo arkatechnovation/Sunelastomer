@@ -143,6 +143,10 @@ export function ClientsSection() {
                     <img
                       src={client.logoUrl}
                       alt={client.name}
+                      loading="lazy"
+                      decoding="async"
+                      width={120}
+                      height={96}
                       className="h-full w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   ) : (
