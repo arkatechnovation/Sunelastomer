@@ -25,11 +25,13 @@ const uploadsDir = path.join(process.cwd(), "uploads");
 fs.mkdir(uploadsDir, { recursive: true }).catch(console.error);
 app.use("/uploads", express.static(uploadsDir));
 
-// Serve static banners folder
+// Serve static banners folder (with fallback to frontend/public/banners)
 const bannersDir = path.join(process.cwd(), "banners");
+const frontendBannersDir = path.join(process.cwd(), "../frontend/public/banners");
 fs.mkdir(path.join(bannersDir, "desktop"), { recursive: true }).catch(console.error);
 fs.mkdir(path.join(bannersDir, "mobile"), { recursive: true }).catch(console.error);
-app.use("/banners", express.static(bannersDir));
+app.use("/banners", express.static(bannersDir, { maxAge: "365d" }));
+app.use("/banners", express.static(frontendBannersDir, { maxAge: "365d" }));
 
 // ================= DB CONNECTION MIDDLEWARE =================
 let adminSeeded = false;
