@@ -630,6 +630,6 @@ app.delete("/api/admin/users/:id", async (req: Request, res: Response) => {
 });
 
 // ================= BOOTSTRAP SERVER =================
-app.listen(PORT, () => {
+app.listen(Number(PORT), "127.0.0.1", () => {
   console.log(`[Sun Elastomers Server] Running on http://localhost:${PORT}`);
 });
